@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A ciência por trás do DISC — Alurely</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,600;12..96,700;12..96,800;12..96,900&family=Lora:ital,wght@0,400;0,500;1,300;1,400;1,500&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:hidden}
+:root{
+  --rose:#E26A8A;--rose-l:#EDA0B4;--rose-pale:#F9EEF2;
+  --slate:#6E6A8B;--slate-l:#9D9AB8;--slate-pale:#EEEDF5;
+  --ink:#1E1C22;--ink-60:#6B6875;--ink-30:#B5B3BD;
+  --cream:#FDFCFA;--warm:#F5F3EF;--sand:#EAE7E1;
+  --g:linear-gradient(135deg,#E26A8A 0%,#8E6BA0 60%,#6E6A8B 100%);
+}
+body{
+  background:var(--ink);color:var(--cream);
+  font-family:'Bricolage Grotesque',sans-serif;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:0 52px;height:72px;
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(30,28,34,.92);backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(255,255,255,.07);
+}
+.nav-logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.nav-symbol{width:34px;height:34px;background:rgba(255,255,255,.08);border-radius:9px;display:flex;align-items:center;justify-content:center}
+.nav-wm{font-weight:800;font-size:20px;letter-spacing:-.03em;color:var(--cream)}
+.nav-cta{padding:10px 24px;border-radius:100px;background:var(--g);color:white;font-size:14px;font-weight:700;text-decoration:none;transition:transform .2s,box-shadow .2s;letter-spacing:-.01em;box-shadow:0 4px 16px rgba(226,106,138,.3)}
+.nav-cta:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(226,106,138,.45)}
+
+@media(max-width:768px){nav{padding:0 20px;height:56px}.nav-cta{font-size:13px;padding:8px 18px}}
+
+/* ── HERO ── */
+.hero{
+  padding:160px 52px 100px;
+  position:relative;overflow:hidden;
+  background:var(--ink);
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 60% at 70% 30%,rgba(226,106,138,.18) 0%,transparent 65%),
+             radial-gradient(ellipse 50% 50% at 15% 80%,rgba(110,106,139,.2) 0%,transparent 60%);
+  pointer-events:none;
+}
+.hero-inner{position:relative;z-index:1;max-width:780px;}
+.hero-eyebrow{
+  font-family:'JetBrains Mono',monospace;font-size:10px;
+  letter-spacing:.2em;text-transform:uppercase;
+  color:var(--rose);margin-bottom:24px;
+  display:flex;align-items:center;gap:12px;
+  animation:fadeUp .6s ease both;
+}
+.hero-eyebrow::before{content:'';width:32px;height:1px;background:var(--rose);}
+.hero-title{
+  font-weight:900;font-size:clamp(38px,7vw,72px);
+  letter-spacing:-.05em;line-height:.95;
+  color:var(--cream);margin-bottom:28px;
+  animation:fadeUp .6s ease .1s both;
+}
+.hero-title em{
+  font-family:'Lora',serif;font-style:italic;font-weight:300;
+  background:var(--g);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero-sub{
+  font-size:clamp(16px,2.5vw,20px);color:rgba(255,255,255,.5);
+  line-height:1.65;max-width:560px;
+  animation:fadeUp .6s ease .2s both;
+}
+
+@media(max-width:768px){.hero{padding:100px 20px 72px}}
+
+/* ── MARLOW ── */
+.marlow{
+  background:var(--warm);color:var(--ink);
+  padding:100px 52px;
+  position:relative;overflow:hidden;
+}
+.marlow::before{
+  content:'';position:absolute;
+  right:-80px;top:-80px;
+  width:400px;height:400px;border-radius:50%;
+  background:radial-gradient(circle,rgba(226,106,138,.08) 0%,transparent 70%);
+  pointer-events:none;
+}
+.section-inner{max-width:1100px;margin:0 auto;}
+.section-label{
+  font-family:'JetBrains Mono',monospace;font-size:9px;
+  letter-spacing:.2em;text-transform:uppercase;
+  color:var(--rose);margin-bottom:20px;
+}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+.col-text h2{
+  font-weight:900;font-size:clamp(28px,4vw,44px);
+  letter-spacing:-.04em;line-height:1.05;
+  color:var(--ink);margin-bottom:20px;
+}
+.col-text h2 em{
+  font-family:'Lora',serif;font-style:italic;font-weight:300;color:var(--rose);
+}
+.col-text p{font-size:16px;line-height:1.8;color:var(--ink-60);margin-bottom:16px;}
+.col-text p strong{color:var(--ink);}
+
+.marlow-card{
+  background:var(--ink);border-radius:28px;
+  padding:40px 36px;position:relative;overflow:hidden;
+  box-shadow:0 32px 80px rgba(30,28,34,.2);
+}
+.marlow-card::before{
+  content:'';position:absolute;
+  top:-60px;right:-60px;width:200px;height:200px;border-radius:50%;
+  background:radial-gradient(circle,rgba(226,106,138,.2) 0%,transparent 70%);
+  pointer-events:none;
+}
+.marlow-year{
+  font-family:'JetBrains Mono',monospace;
+  font-size:clamp(64px,12vw,96px);font-weight:900;
+  letter-spacing:-.06em;line-height:1;
+  background:var(--g);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  margin-bottom:4px;
+}
+.marlow-name{
+  font-size:14px;font-weight:700;color:rgba(255,255,255,.4);
+  font-family:'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;
+  margin-bottom:28px;
+}
+.marlow-fact{
+  padding:14px 0;border-top:1px solid rgba(255,255,255,.07);
+  display:flex;align-items:flex-start;gap:12px;
+}
+.marlow-fact:last-child{border-bottom:1px solid rgba(255,255,255,.07);}
+.mf-dot{width:6px;height:6px;border-radius:50%;background:var(--rose);flex-shrink:0;margin-top:6px;box-shadow:0 0 6px rgba(226,106,138,.5);}
+.mf-txt{font-size:13px;line-height:1.6;color:rgba(255,255,255,.55);}
+.mf-txt strong{color:var(--cream);}
+
+@media(max-width:768px){
+  .marlow{padding:72px 20px}
+  .two-col{grid-template-columns:1fr;gap:40px}
+}
+
+/* ── COMO FUNCIONA ── */
+.how{background:var(--ink);padding:100px 52px;position:relative;}
+.how::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 50% at 20% 50%,rgba(110,106,139,.15) 0%,transparent 65%);
+  pointer-events:none;
+}
+.how-inner{max-width:1100px;margin:0 auto;position:relative;z-index:1;}
+.how-header{margin-bottom:64px;}
+.how-title{
+  font-weight:900;font-size:clamp(28px,4vw,48px);
+  letter-spacing:-.04em;line-height:1.05;color:var(--cream);
+  margin-bottom:16px;
+}
+.how-title em{font-family:'Lora',serif;font-style:italic;font-weight:300;background:var(--g);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.how-sub{font-size:16px;color:rgba(255,255,255,.4);line-height:1.65;max-width:520px;}
+
+/* Quadrant visual */
+.quadrant-wrap{position:relative;width:100%;max-width:460px;margin:0 auto 64px;}
+.quadrant{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:3px;border-radius:20px;overflow:hidden;
+  box-shadow:0 32px 80px rgba(0,0,0,.4);
+}
+.q-cell{
+  padding:32px 24px;
+  display:flex;flex-direction:column;gap:10px;
+  position:relative;overflow:hidden;
+  transition:transform .3s;
+}
+.q-cell:hover{transform:scale(1.02);z-index:2;}
+.q-cell-label{
+  font-family:'JetBrains Mono',monospace;font-size:9px;
+  letter-spacing:.16em;text-transform:uppercase;
+  color:rgba(255,255,255,.35);
+}
+.q-cell-name{
+  font-weight:900;font-size:22px;letter-spacing:-.04em;color:white;
+}
+.q-cell-desc{font-size:12px;line-height:1.55;color:rgba(255,255,255,.5);}
+.qc-d{background:linear-gradient(145deg,#1a0f14,#2a1020);}
+.qc-i{background:linear-gradient(145deg,#160e1a,#211226);}
+.qc-s{background:linear-gradient(145deg,#0f1018,#161520);}
+.qc-c{background:linear-gradient(145deg,#0d1016,#13141e);}
+
+.q-cell-dot{
+  width:10px;height:10px;border-radius:50%;margin-bottom:4px;
+}
+.dot-d{background:#E26A8A;box-shadow:0 0 10px rgba(226,106,138,.6);}
+.dot-i{background:#EDA0B4;box-shadow:0 0 10px rgba(237,160,180,.6);}
+.dot-s{background:#9D9AB8;box-shadow:0 0 10px rgba(157,154,184,.6);}
+.dot-c{background:#6E6A8B;box-shadow:0 0 10px rgba(110,106,139,.6);}
+
+/* Axes labels */
+.q-axis-h{
+  display:flex;justify-content:space-between;
+  margin-top:12px;padding:0 4px;
+}
+.q-axis-v{
+  position:absolute;left:-32px;top:50%;transform:translateY(-50%) rotate(-90deg);
+  white-space:nowrap;
+}
+.q-axis-wrap{position:relative;padding-left:44px;}
+.axis-lbl{
+  font-family:'JetBrains Mono',monospace;font-size:9px;
+  letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.2);
+}
+
+/* Steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;}
+.step{
+  padding:28px 22px;border-radius:18px;
+  background:rgba(255,255,255,.03);
+  border:1px solid rgba(255,255,255,.06);
+  transition:border-color .3s,background .3s;
+}
+.step:hover{background:rgba(255,255,255,.05);border-color:rgba(226,106,138,.25);}
+.step-num{
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;letter-spacing:.1em;color:rgba(255,255,255,.2);
+  margin-bottom:16px;
+}
+.step-title{font-weight:800;font-size:16px;letter-spacing:-.02em;color:var(--cream);margin-bottom:8px;}
+.step-txt{font-size:13px;line-height:1.65;color:rgba(255,255,255,.4);}
+
+@media(max-width:768px){
+  .how{padding:72px 20px}
+  .steps{grid-template-columns:1fr 1fr;gap:12px}
+}
+@media(max-width:480px){.steps{grid-template-columns:1fr}}
+
+/* ── CORPORATIVO ── */
+.corp{background:var(--warm);color:var(--ink);padding:100px 52px;}
+.corp-header{margin-bottom:64px;}
+.corp-title{
+  font-weight:900;font-size:clamp(28px,4vw,48px);
+  letter-spacing:-.04em;line-height:1.05;margin-bottom:16px;
+}
+.corp-title em{font-family:'Lora',serif;font-style:italic;font-weight:300;color:var(--rose);}
+.corp-sub{font-size:16px;color:var(--ink-60);line-height:1.65;max-width:520px;}
+
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:64px;}
+.stat-box{
+  background:var(--cream);border:1.5px solid var(--sand);
+  border-radius:20px;padding:36px 28px;
+  transition:border-color .3s,transform .3s;
+}
+.stat-box:hover{border-color:rgba(226,106,138,.35);transform:translateY(-4px);}
+.stat-num{
+  font-weight:900;font-size:clamp(40px,6vw,60px);
+  letter-spacing:-.055em;line-height:1;
+  background:var(--g);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  margin-bottom:8px;
+}
+.stat-lbl{font-size:14px;color:var(--ink-60);line-height:1.5;}
+.stat-lbl strong{color:var(--ink);}
+
+.uses-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.use-card{
+  background:var(--ink);border-radius:18px;padding:28px 24px;
+  transition:transform .3s;
+}
+.use-card:hover{transform:translateY(-4px);}
+.use-icon{font-size:24px;margin-bottom:16px;}
+.use-title{font-weight:800;font-size:16px;letter-spacing:-.02em;color:var(--cream);margin-bottom:8px;}
+.use-txt{font-size:13px;line-height:1.65;color:rgba(255,255,255,.45);}
+
+@media(max-width:768px){
+  .corp{padding:72px 20px}
+  .stats-row{grid-template-columns:1fr 1fr;gap:12px}
+  .uses-grid{grid-template-columns:1fr 1fr;gap:12px}
+}
+@media(max-width:480px){
+  .stats-row{grid-template-columns:1fr}
+  .uses-grid{grid-template-columns:1fr}
+}
+
+/* ── VALIDAÇÃO CIENTÍFICA ── */
+.science{background:var(--ink);padding:100px 52px;position:relative;}
+.science::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 50% 60% at 80% 40%,rgba(226,106,138,.12) 0%,transparent 65%);
+  pointer-events:none;
+}
+.science-inner{max-width:1100px;margin:0 auto;position:relative;z-index:1;}
+.timeline{display:flex;flex-direction:column;gap:0;margin-top:48px;}
+.tl-item{
+  display:grid;grid-template-columns:120px 1fr;gap:32px;
+  padding:32px 0;border-top:1px solid rgba(255,255,255,.06);
+  position:relative;
+}
+.tl-item:last-child{border-bottom:1px solid rgba(255,255,255,.06);}
+.tl-year{
+  font-family:'JetBrains Mono',monospace;
+  font-weight:900;font-size:clamp(18px,3vw,24px);
+  letter-spacing:-.04em;color:rgba(255,255,255,.15);
+  padding-top:4px;
+}
+.tl-body h3{
+  font-weight:800;font-size:clamp(16px,2.5vw,20px);
+  letter-spacing:-.03em;color:var(--cream);margin-bottom:8px;
+}
+.tl-body p{font-size:14px;line-height:1.75;color:rgba(255,255,255,.45);}
+.tl-body p strong{color:rgba(255,255,255,.7);}
+
+@media(max-width:768px){
+  .science{padding:72px 20px}
+  .tl-item{grid-template-columns:80px 1fr;gap:20px}
+}
+
+/* ── CTA FINAL ── */
+.cta-final{
+  background:var(--warm);color:var(--ink);
+  padding:100px 52px;text-align:center;
+}
+.cta-final h2{
+  font-weight:900;font-size:clamp(28px,5vw,56px);
+  letter-spacing:-.05em;line-height:1;
+  margin-bottom:20px;
+}
+.cta-final h2 em{font-family:'Lora',serif;font-style:italic;font-weight:300;color:var(--rose);}
+.cta-final p{font-size:17px;color:var(--ink-60);line-height:1.65;max-width:480px;margin:0 auto 40px;}
+.btn-cta{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:20px 48px;border-radius:100px;
+  background:var(--g);color:white;text-decoration:none;
+  font-weight:900;font-size:18px;letter-spacing:-.025em;
+  box-shadow:0 10px 40px rgba(226,106,138,.4);
+  transition:transform .2s,box-shadow .2s;
+}
+.btn-cta:hover{transform:translateY(-3px);box-shadow:0 18px 56px rgba(226,106,138,.55);}
+.cta-note{
+  margin-top:16px;font-family:'JetBrains Mono',monospace;
+  font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-30);
+}
+@media(max-width:768px){.cta-final{padding:72px 20px}}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease;}
+.reveal.visible{opacity:1;transform:none;}
+.reveal.d1{transition-delay:.1s}.reveal.d2{transition-delay:.2s}.reveal.d3{transition-delay:.3s}.reveal.d4{transition-delay:.4s}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="alurely-site.html" class="nav-logo">
+    <div class="nav-symbol">
+      <svg width="16" height="15" viewBox="0 0 44 40" fill="none">
+        <path d="M8 30 C8 14 15 6 22 6 C29 6 36 14 36 30" stroke="#E26A8A" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+        <ellipse cx="22" cy="30" rx="6" ry="6" fill="#6E6A8B" opacity=".9"/>
+        <ellipse cx="22" cy="30" rx="3" ry="3" fill="#FDFCFA" opacity=".95"/>
+      </svg>
+    </div>
+    <span class="nav-wm">Alurely</span>
+  </a>
+  <a href="alurely-site.html" class="nav-cta">Descobrir meu perfil</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">A ciência por trás</div>
+    <h1 class="hero-title">
+      Uma metodologia<br>
+      de <em>100 anos</em><br>
+      que ainda funciona.
+    </h1>
+    <p class="hero-sub">
+      O DISC não é um teste de personalidade novo. É uma das ferramentas comportamentais mais validadas da história — usada por psicólogos, Fortune 500 e líderes do mundo todo desde os anos 1920.
+    </p>
+  </div>
+</section>
+
+<!-- MARLOW SECTION -->
+<section class="marlow">
+  <div class="section-inner">
+    <div class="two-col">
+      <div class="col-text reveal">
+        <div class="section-label">O criador</div>
+        <h2>William Moulton<br><em>Marston</em></h2>
+        <p>Marston foi um psicólogo, advogado e inventor americano formado em Harvard. Em 1928, publicou <strong>Emotions of Normal People</strong> — o livro que deu origem à teoria DISC.</p>
+        <p>Sua pergunta central era simples e poderosa: <strong>como as pessoas normais — não as com transtornos — respondem às situações do dia a dia?</strong> Ele percebeu que o comportamento humano seguia padrões previsíveis dependendo de dois fatores: a percepção do ambiente (favorável ou hostil) e a percepção do próprio poder nesse ambiente.</p>
+        <p>Marston também foi o inventor do detector de mentiras e criou a personagem Mulher Maravilha — mas sua contribuição mais duradoura foi justamente o modelo comportamental que usamos até hoje.</p>
+      </div>
+      <div class="reveal d2">
+        <div class="marlow-card">
+          <div class="marlow-year">1928</div>
+          <div class="marlow-name">Emotions of Normal People</div>
+          <div class="marlow-fact">
+            <div class="mf-dot"></div>
+            <div class="mf-txt"><strong>Formado em Harvard</strong> em psicologia e direito — aplicou rigor científico ao comportamento humano cotidiano.</div>
+          </div>
+          <div class="marlow-fact">
+            <div class="mf-dot"></div>
+            <div class="mf-txt"><strong>Inventor do polígrafo</strong> (detector de mentiras) — sempre fascinado pela conexão entre emoção e resposta fisiológica.</div>
+          </div>
+          <div class="marlow-fact">
+            <div class="mf-dot"></div>
+            <div class="mf-txt"><strong>Criador da Mulher Maravilha</strong> em 1941 — um reflexo de sua crença no poder da influência emocional.</div>
+          </div>
+          <div class="marlow-fact">
+            <div class="mf-dot"></div>
+            <div class="mf-txt"><strong>Teoria baseada em pessoas normais</strong> — ao contrário de Freud e Jung, Marston focou em comportamentos cotidianos, não em patologias.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section class="how">
+  <div class="how-inner">
+    <div class="how-header reveal">
+      <div class="section-label" style="color:var(--rose);">A teoria</div>
+      <h2 class="how-title">Quatro dimensões.<br><em>Um mapa completo.</em></h2>
+      <p class="how-sub">Marston identificou que todo comportamento humano pode ser descrito a partir de quatro dimensões fundamentais — não como categorias fixas, mas como tendências que convivem em cada pessoa.</p>
+    </div>
+
+    <!-- Quadrant -->
+    <div class="q-axis-wrap reveal d2" style="max-width:480px;margin:0 auto 64px;">
+      <div class="quadrant">
+        <div class="q-cell qc-d">
+          <div class="q-cell-dot dot-d"></div>
+          <div class="q-cell-label">Dominância</div>
+          <div class="q-cell-name">Executor</div>
+          <div class="q-cell-desc">Orientado a resultados. Age com velocidade e decisão. Foco em superar obstáculos.</div>
+        </div>
+        <div class="q-cell qc-i">
+          <div class="q-cell-dot dot-i"></div>
+          <div class="q-cell-label">Influência</div>
+          <div class="q-cell-name">Magnético</div>
+          <div class="q-cell-desc">Conecta pessoas. Comunica com entusiasmo. Gera engajamento naturalmente.</div>
+        </div>
+        <div class="q-cell qc-s">
+          <div class="q-cell-dot dot-s"></div>
+          <div class="q-cell-label">Estabilidade</div>
+          <div class="q-cell-name">Guardião</div>
+          <div class="q-cell-desc">Cria ambientes seguros. Leal e consistente. A âncora dos grupos.</div>
+        </div>
+        <div class="q-cell qc-c">
+          <div class="q-cell-dot dot-c"></div>
+          <div class="q-cell-label">Conformidade</div>
+          <div class="q-cell-name">Estrategista</div>
+          <div class="q-cell-desc">Analítico e preciso. Busca a resposta certa antes de agir. Padrão elevado.</div>
+        </div>
+      </div>
+      <div class="q-axis-h" style="margin-top:12px;">
+        <span class="axis-lbl">← Introvertido</span>
+        <span class="axis-lbl">Extrovertido →</span>
+      </div>
+    </div>
+
+    <!-- Steps -->
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-num">01 / 04</div>
+        <div class="step-title">Não é personalidade fixa</div>
+        <div class="step-txt">O DISC mede comportamento observável — como você age — não quem você é no fundo. O mesmo perfil pode ter diferentes expressões dependendo do contexto.</div>
+      </div>
+      <div class="step reveal d1">
+        <div class="step-num">02 / 04</div>
+        <div class="step-title">Todos têm os quatro</div>
+        <div class="step-txt">Ninguém é puro D, I, S ou C. Todo mundo tem uma mistura — mas com tendências dominantes que aparecem sob pressão ou em situações novas.</div>
+      </div>
+      <div class="step reveal d2">
+        <div class="step-num">03 / 04</div>
+        <div class="step-title">Neutramente positivo</div>
+        <div class="step-txt">Nenhum perfil é melhor que outro. Cada um tem pontos fortes reais e pontos cegos reais. O autoconhecimento está em entender os dois.</div>
+      </div>
+      <div class="step reveal d3">
+        <div class="step-num">04 / 04</div>
+        <div class="step-title">Muda com o contexto</div>
+        <div class="step-txt">O perfil que aparece no trabalho pode ser diferente do que aparece em casa. O DISC captura tendências, não destino — você pode desenvolver outros estilos.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CORPORATIVO -->
+<section class="corp">
+  <div class="section-inner">
+    <div class="corp-header reveal">
+      <div class="section-label">Uso corporativo</div>
+      <h2 class="corp-title">Por que as maiores<br>empresas do mundo <em>confiam</em>.</h2>
+      <p class="corp-sub">Desde os anos 1970, o DISC é aplicado sistematicamente em seleção, liderança, formação de times e desenvolvimento profissional nas principais organizações do planeta.</p>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-row">
+      <div class="stat-box reveal">
+        <div class="stat-num">+40M</div>
+        <div class="stat-lbl"><strong>pessoas avaliadas</strong> com metodologia DISC no mundo todo.</div>
+      </div>
+      <div class="stat-box reveal d1">
+        <div class="stat-num">80%</div>
+        <div class="stat-lbl">das empresas da <strong>Fortune 500</strong> utilizam alguma forma de avaliação comportamental baseada em DISC.</div>
+      </div>
+      <div class="stat-box reveal d2">
+        <div class="stat-num">70+</div>
+        <div class="stat-lbl"><strong>países</strong> com aplicação ativa em contextos de RH, coaching e desenvolvimento de liderança.</div>
+      </div>
+    </div>
+
+    <!-- Uses -->
+    <div class="uses-grid">
+      <div class="use-card reveal">
+        <div class="use-icon">🎯</div>
+        <div class="use-title">Seleção de talentos</div>
+        <div class="use-txt">Entender como um candidato tende a se comportar sob pressão, em equipe e diante de desafios — antes da contratação.</div>
+      </div>
+      <div class="use-card reveal d1">
+        <div class="use-icon">🤝</div>
+        <div class="use-title">Gestão de equipes</div>
+        <div class="use-txt">Distribuir papéis de acordo com tendências naturais. Reduzir conflitos. Aumentar colaboração sem forçar comportamentos artificiais.</div>
+      </div>
+      <div class="use-card reveal d2">
+        <div class="use-icon">📈</div>
+        <div class="use-title">Desenvolvimento de líderes</div>
+        <div class="use-txt">Líderes que conhecem seu perfil comunicam melhor, delegam com mais precisão e reconhecem pontos cegos antes que causem dano.</div>
+      </div>
+      <div class="use-card reveal d3">
+        <div class="use-icon">🗣️</div>
+        <div class="use-title">Comunicação adaptada</div>
+        <div class="use-txt">Saber o perfil de quem você precisa convencer muda completamente como você estrutura uma proposta, feedback ou negociação.</div>
+      </div>
+      <div class="use-card reveal">
+        <div class="use-icon">🔄</div>
+        <div class="use-title">Gestão de conflitos</div>
+        <div class="use-txt">A maioria dos conflitos organizacionais não é sobre o problema em si — é sobre estilos diferentes de ver, decidir e agir. O DISC torna isso visível.</div>
+      </div>
+      <div class="use-card reveal d1">
+        <div class="use-icon">🧠</div>
+        <div class="use-title">Coaching executivo</div>
+        <div class="use-txt">Coaches profissionais usam DISC como ponto de partida para ajudar executivos a entender como impactam outros e onde podem crescer.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE CIENTÍFICA -->
+<section class="science">
+  <div class="science-inner">
+    <div class="reveal">
+      <div class="section-label" style="color:var(--rose);">Linha do tempo</div>
+      <h2 class="how-title" style="margin-bottom:0;">100 anos de <em>evidências.</em></h2>
+    </div>
+    <div class="timeline">
+      <div class="tl-item reveal">
+        <div class="tl-year">1920</div>
+        <div class="tl-body">
+          <h3>Marston formula a teoria dos eixos emocionais</h3>
+          <p>Na Universidade de Harvard, Marston começa a mapear como emoções normais — não patológicas — se expressam em comportamentos observáveis. Publica os estudos iniciais sobre o eixo "poder versus ambiente".</p>
+        </div>
+      </div>
+      <div class="tl-item reveal d1">
+        <div class="tl-year">1928</div>
+        <div class="tl-body">
+          <h3>Publicação de <em style="color:var(--rose-l);">Emotions of Normal People</em></h3>
+          <p>O livro define formalmente os quatro quadrantes: <strong>Dominância, Influência, Submissão e Conformidade</strong> (depois renomeados). A obra se torna referência em psicologia comportamental aplicada.</p>
+        </div>
+      </div>
+      <div class="tl-item reveal d2">
+        <div class="tl-year">1956</div>
+        <div class="tl-body">
+          <h3>Walter Clarke desenvolve o primeiro instrumento DISC</h3>
+          <p>Clarke cria a Activity Vector Analysis — o primeiro questionário prático baseado na teoria de Marston. Começa a aplicação em seleção profissional e ambientes corporativos nos EUA.</p>
+        </div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-year">1970s</div>
+        <div class="tl-body">
+          <h3>Popularização nas empresas americanas</h3>
+          <p>John Geier e outros pesquisadores refinam o modelo e desenvolvem novos instrumentos. O DISC começa a ser adotado sistematicamente por departamentos de RH nas maiores corporações americanas.</p>
+        </div>
+      </div>
+      <div class="tl-item reveal d1">
+        <div class="tl-year">1990s</div>
+        <div class="tl-body">
+          <h3>Expansão global e validações independentes</h3>
+          <p>Pesquisas em múltiplos países confirmam a consistência transcultural do modelo. O DISC é traduzido para dezenas de idiomas e aplicado em contextos de coaching, terapia organizacional e liderança.</p>
+        </div>
+      </div>
+      <div class="tl-item reveal d2">
+        <div class="tl-year">Hoje</div>
+        <div class="tl-body">
+          <h3>+40 milhões de pessoas avaliadas</h3>
+          <p>O DISC é hoje uma das ferramentas de avaliação comportamental mais utilizadas do mundo. <strong>Estudos de confiabilidade mostram índices de consistência acima de 0.85</strong> — classificado como alta confiabilidade em psicometria.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-final">
+  <div class="reveal">
+    <h2>Agora descubra<br>o <em>seu</em> perfil.</h2>
+    <p>Em menos de 10 minutos, você entende o que pesquisadores levaram décadas para mapear — aplicado diretamente ao seu jeito de ser.</p>
+    <a href="alurely-site.html" class="btn-cta">
+      Fazer o teste grátis
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </a>
+    <div class="cta-note">Resultado imediato · Sem cadastro · Grátis</div>
+  </div>
+</section>
+
+<script>
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting){ e.target.classList.add('visible'); }
+  });
+}, {threshold: 0.12});
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
